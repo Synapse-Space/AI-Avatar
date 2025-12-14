@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Open Source AI Avatar</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #1a1a1a; font-family: sans-serif; }
+        #canvas-container { width: 100vw; height: 100vh; }
+        #ui-layer { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); text-align: center; }
+        button { padding: 15px 30px; font-size: 18px; cursor: pointer; border-radius: 25px; border: none; background: #007bff; color: white; }
+        button:active { background: #0056b3; }
+        button.recording { background: #ff4444; }
+        #status { color: white; margin-bottom: 10px; }
+        #loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #00ff00; font-size: 24px; pointer-events: none;}
+    </style>
+    
+    <!-- This tells the browser where to find 'three' -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="loading">Loading Avatar...</div>
+    <div id="canvas-container"></div>
+    <div id="ui-layer">
+        <div id="status">Ready</div>
+        <button id="talk-btn">Hold to Talk</button>
+    </div>
+
+    <!-- Main Entry Point -->
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
