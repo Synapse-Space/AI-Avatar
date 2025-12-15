@@ -6,3 +6,5 @@ numpy
 soundfile
 faster-whisper
 scipy
+edge-tts
+aiofiles
